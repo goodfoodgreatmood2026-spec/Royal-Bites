@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Bites — Taste The Royal Experience | Online Food Ordering</title>
+  <meta name="description" content="Royal Bites — Eat Good... Feel Royal. Order Biryani, Momos, Rolls, Chinese Combos, Kebabs, Burgers & Beverages online." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --bg-card: #111111;
+      --gold: #D4AF37;
+      --gold-bright: #FFD000;
+      --gold-pale: #FCE788;
+      --text-main: #FFFFFF;
+    }
+    body { background: var(--bg-dark); color: var(--text-main); font-family: 'Plus Jakarta Sans', sans-serif; }
+    .gold-gradient { background: linear-gradient(135deg, #FFF3B0 0%, #FFD000 50%, #B8860B 100%); }
+    .gold-text { background: linear-gradient(135deg, #FFF6C4, #FFD000, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .royal-card { background: linear-gradient(180deg, rgba(20,20,20,0.96), rgba(8,8,8,0.98)); border: 1px solid rgba(255,208,0,0.32); transition: all 0.25s ease; }
+    .royal-card:hover { border-color: #FFD000; transform: translateY(-3px); box-shadow: 0 14px 30px rgba(255,208,0,0.12); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: { DEFAULT: '#0A0A0A', dark: '#050505', light: '#1A1A1A' },
+            gold: { DEFAULT: '#D4AF37', bright: '#FFD000', pale: '#FCE788' },
+            cream: { DEFAULT: '#FFFFFF', dark: '#E5E5E5' },
+          },
+          fontFamily: {
+            royal: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useMemo } = React;
+
+/* ============================================================
+   1. DEFAULT APPEARANCE THEME (Black & Gold + Uploaded Logo/Banner)
+   ============================================================ */
+const DEFAULT_THEME = {
+  logoUrl: 'logo.jpg',       // <-- Your uploaded logo photo
+  bannerUrl: 'banner.jpg',   // <-- Your uploaded banner photo
+  logoEmoji: '👑',
+  brandName: 'ROYAL BITES',
+  tagline: 'Good Food. Great Taste. Eat Good... Feel Royal...',
+  heroBadge: '👑 HUNGRY...? CRAVING FOR SOMETHING DELICIOUS?',
+  heroHeadline: 'ROYAL BITES',
+  heroSubtitle: 'Eat Good... Feel Royal...',
+  heroImage: 'banner.jpg',   // Hero banner photo
+  bgDark: '#050505',
+  gold: '#FFD000',
+};
+
+/* ============================================================
+   2. FULL ROYAL BITES MENU (100+ Dishes from Your Boards)
+   ============================================================ */
+const INITIAL_PRODUCTS = [
+  // Special Combos
+  { id: 'c1', category: 'Special Combos', name: 'Veg Rice / Noodles + 2pc Chili Chicken', desc: 'Choice of Veg Fried Rice or Hakka Noodles with 2pc Chili Chicken', price: 99, type: 'nonveg', badge: 'Combo', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'c2', category: 'Special Combos', name: 'Egg Rice / Noodles + 2pc Chili Chicken', desc: 'Egg Fried Rice or Noodles with 2pc Chili Chicken', price: 109, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80' },
+  { id: 'c3', category: 'Special Combos', name: 'Mixed Rice / Noodles + 2pc Chili Chicken', desc: 'Mixed Fried Rice or Noodles with 2pc Chili Chicken', price: 140, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'c4', category: 'Special Combos', name: 'Chicken Rice / Noodles + 2pc Chili Chicken', desc: 'Chicken Fried Rice or Noodles with 2pc Chili Chicken', price: 120, type: 'nonveg', badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80' },
+  { id: 'c5', category: 'Special Combos', name: 'Veg Sezwan Rice / Noodles + 2pc Veg Manchurian', desc: 'Spicy Sezwan Veg Rice/Noodles with 2pc Veg Manchurian', price: 99, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'c6', category: 'Special Combos', name: 'Chicken Sezwan Rice / Noodles + 2pc Chicken Manchurian', desc: 'Spicy Sezwan Chicken Rice/Noodles with 2pc Chicken Manchurian', price: 130, type: 'nonveg', badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'c7', category: 'Special Combos', name: 'Egg Sezwan Rice / Noodles + 2pc Chicken Manchurian', desc: 'Spicy Sezwan Egg Rice/Noodles with 2pc Chicken Manchurian', price: 120, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80' },
+  { id: 'mc1', category: 'Special Combos', name: 'Chicken Steam Momo (6pc) + Kurkure Momo (2pc)', desc: 'Steamed Chicken Momos paired with crispy Kurkure Momos', price: 90, type: 'nonveg', badge: 'Combo', img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80' },
+  { id: 'mc2', category: 'Special Combos', name: 'Veg Steam Momo (6pc) + Kurkure Momo (2pc)', desc: 'Steamed Veg Momos with 2pc Kurkure Momos', price: 80, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=600&q=80' },
+  { id: 'mc3', category: 'Special Combos', name: 'Pan Fried Momo (6pc) + Chicken Lollipop (2pc)', desc: 'Pan-fried Momos with juicy Chicken Lollipops', price: 140, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80' },
+  { id: 'mc4', category: 'Special Combos', name: 'Afghani Momo + Small Fries', desc: 'Creamy Afghani Momos served with crispy small fries', price: 160, type: 'nonveg', badge: 'Special', img: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=600&q=80' },
+  { id: 'bc1', category: 'Special Combos', name: '2 Chicken Biryani + Drink (250ml)', desc: 'Two portions of aromatic Chicken Biryani with a chilled 250ml drink', price: 299, type: 'nonveg', badge: 'Family Pack', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'bc2', category: 'Special Combos', name: '2 Mutton Biryani + Drink (250ml)', desc: 'Two portions of rich Mutton Biryani with a chilled 250ml drink', price: 559, type: 'nonveg', badge: 'Royal Feast', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+
+  // Indian & Biryani
+  { id: 'i1', category: 'Indian Food', name: 'Roti', desc: 'Soft tandoori whole wheat roti', price: 5, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i2', category: 'Indian Food', name: 'Tarka', desc: 'Classic homestyle tarka curry', price: 50, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i3', category: 'Indian Food', name: 'Egg Tarka', desc: 'Flavorful egg curry cooked with Indian spices', price: 65, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i4', category: 'Indian Food', name: 'Double Egg Tarka', desc: 'Double egg tarka with rich gravy', price: 75, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i5', category: 'Indian Food', name: 'Chicken Tarka', desc: 'Tender chicken pieces in spiced tarka gravy', price: 110, type: 'nonveg', badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i6', category: 'Indian Food', name: 'Egg Chicken Tarka', desc: 'Combination of egg and chicken tarka', price: 130, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i7', category: 'Indian Food', name: 'Double Egg Chicken Tarka', desc: 'Double egg with chicken tarka curry', price: 140, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i8', category: 'Indian Food', name: 'Channa Masala', desc: 'Spiced chickpea curry', price: 60, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i9', category: 'Indian Food', name: 'Egg Kasha', desc: 'Rich slow-cooked egg kasha', price: 50, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i10', category: 'Indian Food', name: 'Salad', desc: 'Fresh garden salad with lemon & onions', price: 20, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i11', category: 'Indian Food', name: 'Laccha Paratha', desc: 'Flaky layered tandoori laccha paratha', price: 20, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80' },
+  { id: 'i12', category: 'Indian Food', name: 'Luchi Sabji', desc: 'Traditional puffed luchi with potato sabji', price: 60, type: 'veg', badge: 'Breakfast', img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b1', category: 'Indian Food', name: 'Mutton Biryani', desc: 'Slow-cooked mutton biryani with royal spices', price: 280, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b2', category: 'Indian Food', name: 'Chicken Biryani', desc: 'Aromatic basmati rice cooked with tender chicken', price: 150, type: 'nonveg', badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b3', category: 'Indian Food', name: 'Egg Biryani', desc: 'Spiced biryani rice with boiled eggs', price: 100, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b4', category: 'Indian Food', name: 'Aloo Biryani', desc: 'Flavorful potato dum biryani', price: 80, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b5', category: 'Indian Food', name: 'SPL. Royal Chicken Biryani', desc: 'Signature Royal Bites special Chicken Biryani', price: 260, type: 'nonveg', badge: 'Royal Special', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b6', category: 'Indian Food', name: 'SPL. Royal Mutton Biryani', desc: 'Signature Royal Bites special Mutton Biryani', price: 450, type: 'nonveg', badge: 'Royal Special', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b7', category: 'Indian Food', name: 'Extra Aloo', desc: 'Add extra spiced potato to your biryani', price: 10, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b8', category: 'Indian Food', name: 'Extra Egg', desc: 'Add extra boiled egg', price: 15, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b9', category: 'Indian Food', name: 'Chicken Chaap', desc: 'Rich slow-cooked chicken chaap', price: 120, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b10', category: 'Indian Food', name: 'Chicken Kasha', desc: 'Spicy chicken kasha', price: 160, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80' },
+
+  // Chinese (Fried Rice & Noodles)
+  { id: 'fr1', category: 'Chinese Food', name: 'Veg Fried Rice', desc: 'Wok-tossed fried rice with fresh vegetables', price: 70, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr2', category: 'Chinese Food', name: 'Veg Sezwan Fried Rice', desc: 'Spicy Schezwan style veg fried rice', price: 80, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr3', category: 'Chinese Food', name: 'Egg Fried Rice', desc: 'Classic egg fried rice', price: 85, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr4', category: 'Chinese Food', name: 'Egg Sezwan Fried Rice', desc: 'Spicy egg Schezwan fried rice', price: 95, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr5', category: 'Chinese Food', name: 'Chicken Fried Rice', desc: 'Wok-tossed rice with chicken pieces', price: 120, type: 'nonveg', badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr6', category: 'Chinese Food', name: 'Chicken Sezwan Fried Rice', desc: 'Spicy chicken Schezwan fried rice', price: 130, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr7', category: 'Chinese Food', name: 'Egg Chicken Fried Rice', desc: 'Egg and chicken combined fried rice', price: 135, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr8', category: 'Chinese Food', name: 'Egg Chicken Sezwan Fried Rice', desc: 'Spicy egg chicken Schezwan fried rice', price: 145, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr9', category: 'Chinese Food', name: 'Mixed Fried Rice', desc: 'Loaded mixed meat & veg fried rice', price: 170, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr10', category: 'Chinese Food', name: 'Mixed Sezwan Fried Rice', desc: 'Spicy mixed Schezwan fried rice', price: 180, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'fr11', category: 'Chinese Food', name: 'Omlet Chicken Rice', desc: 'Fried rice topped with chicken omelette', price: 140, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n1', category: 'Chinese Food', name: 'Veg Hakka Noodles', desc: 'Classic wok-tossed veg hakka noodles', price: 70, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n2', category: 'Chinese Food', name: 'Veg Sezwan Noodles', desc: 'Spicy Schezwan veg noodles', price: 80, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n3', category: 'Chinese Food', name: 'Veg Gravy Noodles', desc: 'Veg noodles tossed in rich gravy', price: 80, type: 'veg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n4', category: 'Chinese Food', name: 'Egg Hakka Noodles', desc: 'Egg hakka noodles', price: 80, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n5', category: 'Chinese Food', name: 'Egg Sezwan Noodles', desc: 'Spicy egg Schezwan noodles', price: 90, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n6', category: 'Chinese Food', name: 'Chicken Hakka Noodles', desc: 'Chicken hakka noodles', price: 100, type: 'nonveg', badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n7', category: 'Chinese Food', name: 'Chicken Gravy Noodles', desc: 'Chicken noodles in savory gravy', price: 120, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n8', category: 'Chinese Food', name: 'Chicken Sezwan Noodles', desc: 'Spicy chicken Schezwan noodles', price: 110, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n9', category: 'Chinese Food', name: 'Egg Chicken Noodles', desc: 'Egg & chicken noodles', price: 110, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n10', category: 'Chinese Food', name: 'Egg Chicken Sezwan Noodles', desc: 'Spicy egg chicken Schezwan noodles', price: 120, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n11', category: 'Chinese Food', name: 'Egg Chicken Gravy Noodles', desc: 'Egg chicken noodles with gravy', price: 130, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n12', category: 'Chinese Food', name: 'Mixed Hakka Noodles', desc: 'Mixed meat & veg hakka noodles', price: 130, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n13', category: 'Chinese Food', name: 'Mixed Gravy Noodles', desc: 'Mixed noodles in rich gravy', price: 150, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+  { id: 'n14', category: 'Chinese Food', name: 'Mixed Sezwan Noodles', desc: 'Spicy mixed Schezwan noodles', price: 140, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80' },
+
+  // Starters, Momos & Kebabs
+  { id: 'st1', category: 'Snacks', name: 'Chili Chicken Dry', desc: 'Crispy dry chili chicken (4pc ₹100 / 8pc ₹150)', price: 100, type: 'nonveg', badge: 'Bestseller', img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'st2', category: 'Snacks', name: 'Chili Chicken Gravy', desc: 'Chili chicken in rich spicy gravy (4pc ₹100 / 8pc ₹160)', price: 100, type: 'nonveg', badge: '', img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80' },
+  { id: 'st3', category: 'Snacks', name: 'Chicken Manchurian Dry', desc: 'Crispy chicken Manchurian dry (4pc ₹110 / 8pc ₹170)', price: 110, type: 'nonveg', badge: '', img: 'https://images.un
